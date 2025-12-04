@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+    <h1>AI-Powered Classroom Cheating Detection</h1>
+    <p>Monitor exam halls in real-time using Deep Learning and Media pipe.</p>
+    <a class="primary-btn" href="{{ url_for('upload_page') }}">Upload Video Now</a>
+</section>
+
+<section class="grid">
+    <div class="card">
+        <h3>Head Pose Detection</h3>
+        <p>Tracks sideways and downward looking to detect suspicious attention shifts.</p>
+    </div>
+    <div class="card">
+        <h3>Object Detection</h3>
+        <p>Detects phones, books, and other prohibited materials using YOLOv8.</p>
+    </div>
+    <div class="card">
+        <h3>Movement & Tracking</h3>
+        <p>DeepSORT maintains student identities over time for zone & movement analysis.</p>
+    </div>
+    <div class="card">
+        <h3>Behavior Scoring</h3>
+        <p>Combines multiple signals into a 0.0–1.0 risk score for each student.</p>
+    </div>
+</section>
+{% endblock %}

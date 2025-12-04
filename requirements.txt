@@ -1,0 +1,10 @@
+flask
+opencv-python
+torch
+torchvision
+timm
+ultralytics
+numpy
+Pillow
+mediapipe
+deep-sort-realtime

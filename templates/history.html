@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <h2>Alert History</h2>
+    <p>High-risk events logged during previous sessions.</p>
+</section>
+
+{% if events %}
+<table class="history-table">
+    <tr>
+        <th>Time</th>
+        <th>Student ID</th>
+        <th>Behavior</th>
+        <th>Risk</th>
+        <th>Snapshot</th>
+    </tr>
+    {% for e in events %}
+    <tr>
+        <td>{{ e.timestamp }}</td>
+        <td>{{ e.student_id }}</td>
+        <td>{{ e.behavior }}</td>
+        <td>{{ "%.2f"|format(e.risk_score) }}</td>
+        <td>
+            <img src="{{ url_for('alert_image', filename=e.image) }}" width="120">
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+{% else %}
+<p>No alerts yet. Run live detection or process a video to generate alerts.</p>
+{% endif %}
+{% endblock %}

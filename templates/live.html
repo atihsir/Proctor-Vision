@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <h2>Live Camera Detection</h2>
+    <p>Real-time cheat detection using your webcam.</p>
+</section>
+
+<div class="live-container">
+    <video id="video" autoplay playsinline></video>
+    <canvas id="canvas"></canvas>
+</div>
+
+<p id="liveStatus" class="status">Status: Idle</p>
+<button id="startBtn" class="primary-btn">Start Live Detection</button>
+<button id="stopBtn" class="secondary-btn">Stop</button>
+
+<p id="alertText" class="alert-text"></p>
+
+<script src="{{ url_for('static', filename='js/live.js') }}"></script>
+{% endblock %}

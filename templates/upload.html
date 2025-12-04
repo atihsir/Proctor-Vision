@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="page-header">
+    <h2>Upload Exam Video</h2>
+    <p>Analyze pre-recorded classroom footage for cheating incidents.</p>
+</section>
+
+<div class="upload-grid">
+
+    <!-- LEFT SIDE: UPLOAD AREA -->
+    <div class="upload-left">
+
+        <!-- Drop Zone -->
+        <div id="dropZone" class="upload-box">
+            <p id="dropText">Drag & drop video here or click to browse</p>
+            <input type="file" id="videoInput" accept="video/*" hidden>
+        </div>
+
+        <!-- Process Button -->
+        <button id="processBtn" class="primary-btn" disabled>Process Video</button>
+
+        <!-- Progress Area -->
+        <div id="progressContainer" class="progress-container" style="display:none;">
+
+            <!-- Progress Bar (not used by JS but good to keep visually) -->
+            <div class="progress-bar" id="progressBar"></div>
+
+            <!-- THIS MUST MATCH upload.js -->
+            <span id="progressLabel">Processing...</span>
+
+        </div>
+
+        <!-- Error Message -->
+        <p id="uploadError" class="error-text"></p>
+    </div>
+
+    <!-- RIGHT SIDE: PROCESSED RESULTS -->
+    <div class="upload-right">
+        <div id="processedSection" class="results"></div>
+    </div>
+
+</div>
+
+<!-- Include Upload JS -->
+<script src="{{ url_for('static', filename='js/upload.js') }}"></script>
+
+{% endblock %}
